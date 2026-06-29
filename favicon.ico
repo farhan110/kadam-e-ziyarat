@@ -1,0 +1,136 @@
+'use client'
+import { motion } from 'framer-motion'
+import { TextReveal, FadeUp, StaggerReveal, ScaleIn, LineDraw, AnimatedCounter } from '@/components/GSAPAnimations'
+
+const values = [
+  { title: 'Devotion First', desc: 'Every decision is guided by the spiritual needs of the pilgrim.' },
+  { title: 'Transparency', desc: 'Clear pricing, honest communication, no hidden fees.' },
+  { title: 'Safety', desc: 'Verified hotels, licensed drivers, and insured travel.' },
+  { title: 'Community', desc: 'We serve pilgrims from 60+ countries as one family.' },
+]
+
+const team = [
+  { role: 'Founder & CEO', desc: 'Lifelong devotee with 15+ years in pilgrimage travel.' },
+  { role: 'Operations Head', desc: 'Iraq and Iran ground operations specialist.' },
+  { role: 'Customer Relations', desc: 'Available 24/7 for pilgrim support via WhatsApp.' },
+]
+
+export default function AboutPage() {
+  return (
+    <>
+      {/* Hero */}
+      <section className="relative min-h-[70vh] flex items-center overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0a0a0a] via-[#0D4A2B]/30 to-[#0a0a0a]" />
+        <div className="absolute inset-0 islamic-pattern" />
+        <div className="relative max-w-7xl mx-auto px-6 lg:px-8 py-40">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 2.3 }}
+            className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-[#C9A84C]/20 bg-[#C9A84C]/5 mb-8"
+          >
+            <span className="text-[#C9A84C]/80 text-sm">Est. 2015</span>
+          </motion.div>
+          <TextReveal className="text-5xl lg:text-7xl font-heading font-bold text-white mb-6">
+            About Kadam-e-Ziyarat
+          </TextReveal>
+          <FadeUp delay={0.4}>
+            <p className="text-white/30 text-lg max-w-2xl leading-relaxed">
+              We are a dedicated Ziyarat tour company serving pilgrims from around the world with comprehensive packages to the holy shrines of Iraq and Iran.
+            </p>
+          </FadeUp>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="py-16 bg-[#050505] border-y border-[#C9A84C]/5">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              { val: 7, suf: '+', label: 'Holy Cities' },
+              { val: 5, suf: '', label: 'Package Tiers' },
+              { val: 60, suf: '+', label: 'Countries' },
+              { val: 24, suf: '/7', label: 'Support' },
+            ].map((s) => (
+              <div key={s.label} className="text-center">
+                <div className="text-3xl lg:text-4xl font-bold text-[#C9A84C]">
+                  <AnimatedCounter target={s.val} suffix={s.suf} />
+                </div>
+                <div className="text-xs text-white/20 mt-1 uppercase tracking-wider">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Mission */}
+      <section className="py-28 section-dark relative">
+        <div className="absolute inset-0 islamic-pattern opacity-20" />
+        <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <FadeUp><span className="text-[#C9A84C]/40 text-sm uppercase tracking-[0.3em] block mb-4">Our Mission</span></FadeUp>
+              <TextReveal className="text-3xl lg:text-5xl font-heading font-bold text-white leading-tight mb-6">
+                Making Ziyarat accessible to every believer
+              </TextReveal>
+              <FadeUp delay={0.3}>
+                <LineDraw className="mb-6" />
+                <p className="text-white/30 leading-relaxed mb-4">
+                  Kadam-e-Ziyarat was founded with a simple belief: every Muslim who desires to visit the holy shrines should have the opportunity to do so, regardless of budget. We provide Economy, Standard, and Premium packages because spiritual journeys should not be limited by financial constraints.
+                </p>
+                <p className="text-white/25 leading-relaxed">
+                  Our on-ground teams in Iraq and Iran ensure seamless logistics so that pilgrims can focus entirely on their worship and spiritual experience.
+                </p>
+              </FadeUp>
+            </div>
+            <ScaleIn>
+              <div className="p-10 rounded-3xl glass border border-[#C9A84C]/10 relative overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-br from-[#C9A84C]/[0.03] to-transparent" />
+                <div className="relative space-y-6">
+                  {values.map((v, i) => (
+                    <div key={i} className="flex items-start gap-4">
+                      <span className="w-8 h-8 rounded-lg bg-[#C9A84C]/10 flex items-center justify-center text-[#C9A84C] font-mono text-xs flex-shrink-0 border border-[#C9A84C]/10">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <div>
+                        <h4 className="font-heading font-bold text-white text-sm mb-1">{v.title}</h4>
+                        <p className="text-white/20 text-xs leading-relaxed">{v.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </ScaleIn>
+          </div>
+        </div>
+      </section>
+
+      {/* Team */}
+      <section className="py-28 section-darker relative">
+        <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <FadeUp><span className="text-[#C9A84C]/40 text-sm uppercase tracking-[0.3em] block mb-4">Our Team</span></FadeUp>
+            <TextReveal className="text-4xl lg:text-5xl font-heading font-bold text-white">
+              People Behind Your Journey
+            </TextReveal>
+          </div>
+          <StaggerReveal className="grid md:grid-cols-3 gap-6">
+            {team.map((t, i) => (
+              <motion.div
+                key={i}
+                whileHover={{ y: -8 }}
+                className="p-8 rounded-3xl glass border border-[#C9A84C]/5 hover:border-[#C9A84C]/15 transition-all duration-500 text-center"
+              >
+                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#C9A84C]/20 to-transparent border border-[#C9A84C]/10 flex items-center justify-center mx-auto mb-5">
+                  <span className="text-[#C9A84C] text-xl">{t.role[0]}</span>
+                </div>
+                <h3 className="font-heading font-bold text-white mb-2">{t.role}</h3>
+                <p className="text-white/25 text-sm">{t.desc}</p>
+              </motion.div>
+            ))}
+          </StaggerReveal>
+        </div>
+      </section>
+    </>
+  )
+}
